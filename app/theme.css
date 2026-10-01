@@ -1,0 +1,21 @@
+:root {
+  --bg: #f5f7fb;
+  --surface: #ffffff;
+  --surface-muted: #f0f3f8;
+  --ink: #18212f;
+  --ink-muted: #738096;
+  --line: #e5eaf2;
+  --primary: #6d5dfc;
+  --primary-deep: #5144d8;
+  --highlight: #c9ff5a;
+  --highlight-soft: #eefbd2;
+  --success: #21a36d;
+  --warning: #f29c42;
+  --danger: #e45a6b;
+  --night: #202849;
+  --font-sans: 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif;
+  --radius-lg: 22px;
+  --radius-md: 16px;
+  --radius-sm: 12px;
+  --shadow-card: 0 12px 30px rgba(38, 51, 86, .06);
+}
