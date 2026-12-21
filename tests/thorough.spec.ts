@@ -105,3 +105,29 @@ test('손상된 저장 데이터를 덮어쓰지 않도록 입력을 차단한�
   await expect(page.getByLabel('한 줄로 거래 입력')).toBeDisabled();
   await expect(page.getByRole('button',{name:'직접 입력하기'})).toBeDisabled();
 });
+
+test('금액을 앞에 쓰거나 원 단위를 붙여도 기록된다', async ({page}) => {
+  await page.goto('/');
+  await add(page,'4000원 커피');
+  await add(page,'택시 3,000원 교통');
+  await expect(page.locator('.balance strong')).toHaveText('-7,000원');
+  await expect(page.locator('.record-main').filter({hasText:'커피'})).toContainText('카페');
+  await expect(page.locator('.record-main').filter({hasText:'택시'})).toContainText('교통');
+});
+
+test('별자리를 완성하고 다음 별자리를 확인하며 삭제하면 진행도가 감소한다', async ({page}) => {
+  await page.goto('/');
+  for(let i=1;i<=5;i++) await add(page, `첫기록${i} ${i*1000}`);
+  await expect(page.getByRole('status')).toContainText('완성');
+  await expect(page.getByRole('heading',{name:'카시오페이아자리'})).toBeVisible();
+  await page.getByRole('button',{name:'다음 별자리'}).click();
+  await expect(page.getByRole('heading',{name:'북두칠성'})).toBeVisible();
+  await expect(page.getByLabel('북두칠성 별 7개 중 0개')).toBeVisible();
+  await add(page,'두번째 6000');
+  await expect(page.getByLabel('북두칠성 별 7개 중 1개')).toBeVisible();
+  page.once('dialog',dialog=>dialog.accept());
+  await page.getByRole('button',{name:'두번째 기록 삭제'}).click();
+  await expect(page.getByLabel('카시오페이아자리 별 5개 중 5개')).toBeVisible();
+  await page.getByRole('button',{name:'다음 별자리'}).click();
+  await expect(page.getByLabel('북두칠성 별 7개 중 0개')).toBeVisible();
+});
