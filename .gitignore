@@ -1,0 +1,31 @@
+# Private planning and local notes
+/.private/
+/private/
+/docs/private/
+
+# Credentials and machine settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.vercel/
+
+# Dependencies and build outputs
+node_modules/
+.pnpm-store/
+.next/
+out/
+build/
+dist/
+*.tsbuildinfo
+next-env.d.ts
+
+# Tests, caches and logs
+coverage/
+test-results/
+playwright-report/
+*.log
+.eslintcache
+.turbo/
+.DS_Store
