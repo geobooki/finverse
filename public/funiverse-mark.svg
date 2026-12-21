@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Funiverse">
+  <defs>
+    <linearGradient id="bg" x1="5" y1="4" x2="59" y2="60" gradientUnits="userSpaceOnUse"><stop stop-color="#9a84ed"/><stop offset="1" stop-color="#5843ac"/></linearGradient>
+    <linearGradient id="coin" x1="19" y1="17" x2="45" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#fff9e3"/><stop offset="1" stop-color="#edcf8c"/></linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="19" fill="url(#bg)"/>
+  <path d="M10 39c-1.4-3.5 7.4-10.4 19.6-15.5C41.7 18.4 52.8 17 54 20.5" fill="none" stroke="#dcd2ff" stroke-width="2.5" stroke-linecap="round" opacity=".85"/>
+  <circle cx="32" cy="32" r="15" fill="url(#coin)"/>
+  <path d="M24 38V34M30 38V29M36 38V25M42 38V21" stroke="#7353b0" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M10 39c1.4 3.5 12.5 2.1 24.6-3C46.8 30.9 55.5 24 54 20.5" fill="none" stroke="#fff" stroke-width="2.7" stroke-linecap="round"/>
+  <circle cx="51" cy="19" r="3.1" fill="#ffe7ab"/>
+</svg>
